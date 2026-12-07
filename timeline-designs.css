@@ -174,3 +174,31 @@
   box-shadow:4px 4px 0 var(--openrai-shadow);
 }
 .openrai-timeline #detail-panel a { color:var(--openrai-blue); text-underline-offset:4px; }
+
+/* A linked card and its open details share one highlight. */
+.preview {
+  --linked-event-border:var(--accent);
+  --linked-event-surface:var(--surface-hover);
+}
+.openrai-timeline {
+  --linked-event-border:#f0cc83;
+  --linked-event-surface:#34475e;
+}
+.preview .timeline-row.is-linked-event .timeline-content,
+.preview #detail-panel.permalink-context {
+  background:var(--linked-event-surface);
+  outline:2px solid var(--linked-event-border);
+  outline-offset:-2px;
+}
+.preview .timeline-row.is-linked-event .timeline-content {
+  border-inline-start:5px solid var(--linked-event-border);
+}
+.preview #detail-panel.permalink-context {
+  border-inline-start:5px solid var(--linked-event-border);
+}
+@media(max-width:800px){
+  .preview #detail-panel.permalink-context {
+    border-inline-start:0;
+    border-block-start:5px solid var(--linked-event-border);
+  }
+}

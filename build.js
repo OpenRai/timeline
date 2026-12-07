@@ -297,7 +297,7 @@ var Timeline={
   show:function(evt){
     if(!this.panel)return;
     clearTimeout(this.hideTimer);
-    this.panel.classList.remove('permalink-context');
+    this.panel.classList.toggle('permalink-context',window.location.hash.slice(1)===evt.id);
     this.panel.removeAttribute('inert');
     var f='';
     var self=this;
@@ -312,23 +312,28 @@ var Timeline={
         f+='<div class="detail-field"><div class="field-label">'+self.esc(k)+'</div><div class="field-value">'+renderInlineMarkdown(v,self.esc,function(label,url){return self.sourceLink(label,url)})+'</div></div>';
       }
     }
-    this.panel.innerHTML='<button class="close-btn" type="button" aria-label="Close event details">&times;</button><div class="detail-date">'+self.esc(evt.date)+'</div><h2>'+renderInlineMarkdown(evt.title,this.esc)+'</h2>'+this.categoryPill(this.cat(evt))+'<div style="margin-bottom:8px;color:var(--text-dim);font-size:.8rem">Era: '+this.esc(evt.era)+'</div><a class="event-permalink" href="#'+this.esc(evt.id)+'">Permalink to this event</a>'+f;
+    this.panel.innerHTML='<button class="close-btn" type="button" aria-label="Close event details">&times;</button><div class="detail-date">'+self.esc(evt.date)+'</div><h2>'+renderInlineMarkdown(evt.title,this.esc)+' <a class="event-permalink" href="#'+this.esc(evt.id)+'">[permalink]</a></h2>'+this.categoryPill(this.cat(evt))+'<div style="margin-bottom:8px;color:var(--text-dim);font-size:.8rem">Era: '+this.esc(evt.era)+'</div>'+f;
     this.panel.classList.remove('hidden');this.panel.classList.add('visible');
+  },
+  clearLinkedHighlight:function(){
+    var linked=this.el&&this.el.querySelector('.timeline-row.is-linked-event');
+    if(linked)linked.classList.remove('is-linked-event');
   },
   openPermalink:function(){
     var self=this;
     var id=window.location.hash.slice(1);
+    this.clearLinkedHighlight();
     var event=this.data.find(function(entry){return entry.id===id});
     if(!event||!this.el||!this.panel)return;
     if(this.currentFilter!=='all')this.filter('all');
     this.show(event);
-    this.panel.classList.add('permalink-context');
 
     // Use the displayed order across year boundaries and keep native fragment
     // scrolling from replacing the contextual position.
     var rows=Array.from(this.el.querySelectorAll('.timeline-row'));
     var index=rows.findIndex(function(row){return row.dataset.eventId===event.id});
     if(index<0)return;
+    rows[index].classList.add('is-linked-event');
     var preceding=window.matchMedia('(max-width: 800px)').matches?1:2;
     var context=rows[Math.max(0,index-preceding)];
     window.requestAnimationFrame(function(){
@@ -362,10 +367,19 @@ var Timeline={
     var self=this;
     var btns=document.querySelectorAll('.filter-btn');
     for(var i=0;i<btns.length;i++){(function(btn){btns[i].addEventListener('click',function(){self.filter(btn.dataset.filter)})})(btns[i])}
-    document.addEventListener('click',function(e){if(!e.target.closest('#detail-panel')&&!e.target.closest('.timeline-content')&&!e.target.closest('.timeline-node'))self.close()});
+    document.addEventListener('click',function(e){
+      // The permalink can replace the clicked node before this handler runs.
+      var inside=e.composedPath().some(function(node){
+        return node===self.panel || (node.matches && node.matches('.timeline-content,.timeline-node'));
+      });
+      if(!inside)self.close();
+    });
     window.addEventListener('hashchange',function(){
       if(window.location.hash)self.openPermalink();
-      else self.close();
+      else {
+        self.clearLinkedHighlight();
+        self.close();
+      }
     });
     if(this.panel)this.panel.addEventListener('click',function(e){
       if(e.target.closest('.close-btn'))self.close();
@@ -393,7 +407,7 @@ function genHTML(data, design = '') {
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Nano’s History, from RaiBlocks to XNO | OpenRai</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="timeline.css?v=5">
+<link rel="stylesheet" href="timeline.css?v=7">
 ${!isMain ? '<link rel="stylesheet" href="timeline-designs.css">' : ''}
 </head><body${design ? ' class="preview '+(design.indexOf('fieldnotes-')===0?'fieldnotes ':'')+design+(isMain?' openrai-timeline':'')+'"' : ''}>
 ${!isMain ? '<nav class="preview-nav" aria-label="Timeline designs"><a href="timeline-designs.html">All designs</a><span>'+designs[design]+'</span></nav>' : ''}
@@ -498,7 +512,7 @@ main{position:relative;padding:60px 0 120px}
 #detail-panel .field-value{font-size:.85rem;color:var(--text-dim);line-height:1.55}
 #detail-panel .detail-date{font-size:.75rem;font-weight:600;color:var(--accent2);margin-bottom:8px}
 #detail-panel .category-pill{margin-bottom:12px}
-.event-permalink{display:inline-block;margin-bottom:.65rem;color:var(--accent2);font-size:.82rem;text-underline-offset:.2em}
+.event-permalink{display:inline-block;color:var(--accent2);font-size:.75rem;font-weight:500;text-underline-offset:.2em}
 .timeline-row{scroll-margin-block-start:1rem}
 @media(max-width:800px){
   #detail-panel.permalink-context{
