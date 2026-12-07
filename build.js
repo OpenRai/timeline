@@ -56,6 +56,27 @@ allEvents.sort((a, b) => parseDate(a.date) - parseDate(b.date));
   return { eras: allEras, entities: allEntities, crossRefs: allCrossRefs, events: allEvents };
 }
 
+// Keep commas inside link labels and URLs intact.
+const markdownLink = /\[([^\]\n]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/gi;
+
+function parseSources(value) {
+  const sources = [];
+  let end = 0;
+  function addPlain(text) {
+    for (const part of text.split(/[,\n]/)) {
+      const label = part.trim();
+      if (label) sources.push({ label, url: /^https?:\/\/\S+$/i.test(label) ? label : null });
+    }
+  }
+  for (const match of value.matchAll(markdownLink)) {
+    addPlain(value.slice(end, match.index));
+    sources.push({ label: match[1], url: match[2] });
+    end = match.index + match[0].length;
+  }
+  addPlain(value.slice(end));
+  return sources;
+}
+
 function parseDocument(text) {
   const eras = [];
   const entities = [];
@@ -66,6 +87,10 @@ function parseDocument(text) {
   let curEntity = null;
   let curEntityFields = [];
 
+  function finishEvent() {
+    if (curEra?._curEvt) curEra._curEvt.fields = curEra._curFields;
+  }
+
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     const trimmed = line.trim();
@@ -73,6 +98,7 @@ function parseDocument(text) {
     // Era header
     const eraMatch = line.match(/^## Era:\s+(.+?)\s+\((\d{4})–(\d{4})\)/);
     if (eraMatch) {
+      finishEvent();
       if (curEra) curEra.events = curEra._pendingEvents || [];
       curEra = {
         name: eraMatch[1].trim(),
@@ -96,6 +122,7 @@ function parseDocument(text) {
         if (curEntity) { curEntity.details = curEntityFields.join('\n'); entities.push(curEntity); }
         curEntity = { name: bracketContent, type: '', status: '', details: '' };
         curEntityFields = [];
+        finishEvent();
         curEra = null;
       }
       continue;
@@ -106,6 +133,7 @@ function parseDocument(text) {
     if (crossRefMatch) {
       if (curEntity) { curEntity.details = curEntityFields.join('\n'); entities.push(curEntity); curEntity = null; }
       crossRefs.push({ title: crossRefMatch[1].trim(), desc: '' });
+      finishEvent();
       curEra = null;
       continue;
     }
@@ -113,7 +141,7 @@ function parseDocument(text) {
     // Timeline event: ### [Date] Title (only if curEra exists)
     const eventMatch = line.match(/^### \[(.+?)\]\s+(.+)$/);
     if (eventMatch && curEra) {
-      if (curEra._curEvt) curEra._curEvt.fields = curEra._curFields || {};
+      finishEvent();
       const evt = { date: eventMatch[1].trim(), title: eventMatch[2].trim(), fields: {} };
       (curEra._pendingEvents || (curEra._pendingEvents = [])).push(evt);
       curEra._curEvt = evt;
@@ -127,7 +155,7 @@ function parseDocument(text) {
       const key = fieldMatch[1].trim();
       const val = fieldMatch[2].trim();
       if (key === 'Source') {
-        curEra._curFields[key] = val.split(/[,\n]/).map(s => s.trim()).filter(s => s.length > 0);
+        curEra._curFields[key] = [...(curEra._curFields[key] || []), ...parseSources(val)];
       } else {
         curEra._curFields[key] = val;
       }
@@ -155,7 +183,7 @@ function parseDocument(text) {
   }
 
   // Flush last event/entity
-  if (curEra && curEra._curEvt) curEra._curEvt.fields = curEra._curFields || {};
+  finishEvent();
   if (curEra) curEra.events = curEra._pendingEvents || [];
   if (curEntity) { curEntity.details = curEntityFields.join('\n'); entities.push(curEntity); }
 
@@ -171,9 +199,27 @@ function parseDocument(text) {
   return { eras, entities, crossRefs, events };
 }
 
+function renderInlineMarkdown(text, escape, links) {
+  var html = '';
+  var end = 0;
+  var tokens = new RegExp(MARKDOWN_LINK.source + '|\\x60([^\\x60\\n]+)\\x60|\\*\\*([^*\\n]+)\\*\\*|\\*([^*\\n]+)\\*', 'gi');
+  text.replace(tokens, function (match, label, url, code, strong, emphasis, offset) {
+    html += escape(text.slice(end, offset));
+    if (label) html += links ? links(label, url) : escape(label);
+    else if (code) html += '<code>' + escape(code) + '</code>';
+    else if (strong) html += '<strong>' + escape(strong) + '</strong>';
+    else html += '<em>' + escape(emphasis) + '</em>';
+    end = offset + match.length;
+    return match;
+  });
+  return html + escape(text.slice(end));
+}
+
 function genJSInline() {
   // Return the JS code as a regular string (not template literal)
   return `/* Nano Timeline — Interactive Visualization Module */
+var MARKDOWN_LINK = ${markdownLink};
+var renderInlineMarkdown = ${renderInlineMarkdown};
 var Timeline={
   el:null,panel:null,toast:null,currentFilter:'all',data:[],
   init:function(cfg){
@@ -218,7 +264,7 @@ var Timeline={
         var what=evt.fields['What']||'';var who=evt.fields['Who']||'';
         var tags='<span class="detail-cat" style="background:'+self.catColor(self.cat(evt))+';color:'+self.catFG(self.cat(evt))+';border:1px solid '+self.catBorder(self.cat(evt))+'">'+self.tagLabel(self.cat(evt))+'</span>';
         if(who)tags+='<span class="event-tag">'+self.esc(who.substring(0,40))+'</span>';
-        c.innerHTML='<div class="event-date">'+evt.date+'</div><div class="event-title">'+self.esc(evt.title)+'</div><div class="event-what">'+self.esc(what.substring(0,200)+(what.length>200?'...':''))+'</div><div class="event-meta">'+tags+'</div>';
+        c.innerHTML='<div class="event-date">'+self.esc(evt.date)+'</div><div class="event-title">'+renderInlineMarkdown(evt.title,self.esc)+'</div><div class="event-what">'+renderInlineMarkdown(what.substring(0,200)+(what.length>200?'...':''),self.esc)+'</div><div class="event-meta">'+tags+'</div>';
         c.addEventListener('click',function(){self.show(evt)});
         node.addEventListener('click',function(){self.show(evt)});
         ym.appendChild(row);row.appendChild(node);row.appendChild(c);
@@ -231,6 +277,10 @@ var Timeline={
   catFG:function(c){return{wallet:'#818cf8',exchange:'#fbbf24',protocol:'#38bdf8',service:'#34d399'}[c]||'#34d399'},
   catBorder:function(c){return{wallet:'rgba(129,140,248,.25)',exchange:'rgba(251,191,36,.25)',protocol:'rgba(56,189,248,.25)',service:'rgba(52,211,153,.25)'}[c]||'rgba(52,211,153,.25)'},
   esc:function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')},
+  sourceLink:function(label,url){
+    var name=this.esc(label);
+    return /^https?:\\/\\//i.test(url||'')?'<a href="'+this.esc(url)+'" target="_blank" rel="noopener">'+name+'</a>':name;
+  },
   show:function(evt){
     if(!this.panel)return;
     var f='';
@@ -238,14 +288,15 @@ var Timeline={
     var fields=evt.fields;
     for(var k in fields){var v=fields[k];
       if(k==='Source'&&Array.isArray(v)){
-        var links=v.map(function(u){var isHttp=/^https?:/.test(u);return isHttp?'<a href="'+self.esc(u)+'" target="_blank" rel="noopener">'+self.esc(u.replace('://','/'))+':</a>':self.esc(u)+':'}).join(' ');
-        f+='<div class="detail-field"><div class="field-label">Source(s)</div><div class="field-value">'+links+'</div></div>';
+        var items=v.map(function(source){
+          return '<li>'+self.sourceLink(source.label,source.url)+'</li>';
+        }).join('');
+        f+='<div class="detail-field"><div class="field-label">Sources</div><ul class="field-value">'+items+'</ul></div>';
       }else{
-        f+='<div class="detail-field"><div class="field-label">'+self.esc(k)+'</div><div class="field-value">'+self.esc(v)+'</div></div>';
+        f+='<div class="detail-field"><div class="field-label">'+self.esc(k)+'</div><div class="field-value">'+renderInlineMarkdown(v,self.esc,function(label,url){return self.sourceLink(label,url)})+'</div></div>';
       }
     }
-    var note=fields['Note']?'<div class="detail-field"><div class="field-label">Note</div><div class="field-value">'+self.esc(fields['Note'])+'</div></div>':'';
-    this.panel.innerHTML='<button class="close-btn" onclick="Timeline.close()">&times;</button><div class="detail-date">'+evt.date+'</div><h2>'+this.esc(evt.title)+'</h2><span class="detail-cat" style="background:'+this.catColor(this.cat(evt))+';color:'+this.catFG(this.cat(evt))+';border:1px solid '+this.catBorder(this.cat(evt))+'">'+this.tagLabel(this.cat(evt))+'</span><div style="margin-bottom:8px;color:var(--text-dim);font-size:.8rem">Era: '+this.esc(evt.era)+'</div>'+f+note;
+    this.panel.innerHTML='<button class="close-btn" onclick="Timeline.close()">&times;</button><div class="detail-date">'+self.esc(evt.date)+'</div><h2>'+renderInlineMarkdown(evt.title,this.esc)+'</h2><span class="detail-cat" style="background:'+this.catColor(this.cat(evt))+';color:'+this.catFG(this.cat(evt))+';border:1px solid '+this.catBorder(this.cat(evt))+'">'+this.tagLabel(this.cat(evt))+'</span><div style="margin-bottom:8px;color:var(--text-dim);font-size:.8rem">Era: '+this.esc(evt.era)+'</div>'+f;
     this.panel.classList.remove('hidden');this.panel.classList.add('visible');
   },
   close:function(){if(this.panel){this.panel.classList.remove('visible');var panel=this.panel;setTimeout(function(){panel.classList.add('hidden')},350)}},
@@ -276,7 +327,7 @@ function genHTML(data, design = '') {
   if (isMain) design = 'fieldnotes-midnight';
   // Reverse: most recent on top
   const reversed = [...data.events].reverse();
-  const json = JSON.stringify({ ...data, events: reversed });
+  const json = JSON.stringify({ ...data, events: reversed }).replace(/</g, '\\u003c');
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Nano (XNO) Historical Timeline</title>
@@ -382,6 +433,7 @@ main{position:relative;padding:60px 0 120px}
 #detail-panel .detail-field{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
 #detail-panel .detail-field:last-child{border-bottom:none}
 #detail-panel .field-label{font-size:.65rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+#detail-panel ul.field-value{margin:.25rem 0 0;padding-inline-start:1.25rem}
 #detail-panel .field-value{font-size:.85rem;color:var(--text-dim);line-height:1.55}
 #detail-panel .detail-date{font-size:.75rem;font-weight:600;color:var(--accent2);margin-bottom:8px}
 #detail-panel .detail-cat{display:inline-block;padding:4px 12px;border-radius:10px;font-size:.7rem;font-weight:600;margin-bottom:12px}

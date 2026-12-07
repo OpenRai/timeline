@@ -655,7 +655,7 @@ These are speaker descriptions from the linked recordings, not independent confi
 - **Partnership with Nano Foundation**: Some NF members collaborated with Trustable. Trustable was a vehicle for VC funding that would support Nano Foundation development. Partnership encountered regulatory setbacks.
 - **Outcome**: Regulatory setbacks + FTX fiasco prevented VC funding. Trustable NN1 node held ~14.79% of voting power (Aug 2022). Both NN1 and NN2 now offline, ~18M XNO stranded (Binance delegation).
 - **Community debates**: Significant controversy about whether NF's collaboration with Trustable compromised Nano's decentralization ethos; concerns about CBDC development on Nano's codebase.
-- **Source**: [Nano Foundation blog (Oct 2023)](https://blog.nano.org/the-nano-foundation-takes-a-step-forward-on-its-open-source-journey-e7ab0de6e881), [Cointimes](https://cointimes.com.br/colaboracao-entre-nano-e-trustable-gera-debates-na-comunidade-entenda/), r/nanocurrency
+- **Source**: [Nano Foundation blog (Oct 2023)](https://blog.nano.org/the-nano-foundation-takes-a-step-forward-on-its-open-source-journey-e7ab0de6e881), [Cointimes](https://cointimes.com.br/colaboracao-entre-nano-e-trustable-gera-debates-na-comunidade-entenda/), [Trustable community discussion](https://www.reddit.com/r/nanocurrency/comments/14e7uwh/trustable/)
 
 ### [Trustable REP]
 - **Type**: Representative

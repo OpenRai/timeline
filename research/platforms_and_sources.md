@@ -13,7 +13,7 @@
 - **Features**: x402 micropayments, comments with tipping, custom OpenGraph tags, free posts option
 - **First payout**: $100 paid to creators (Nov 5, 2025)
 - **Status**: Active, in beta
-- **Source**: subnano.me, LinkedIn (subnano company page)
+- **Source**: [Subnano](https://subnano.me/)
 
 ### [ӾChat / xchat-alpha]
 - **Type**: Censorship-free X/Twitter clone
@@ -21,16 +21,16 @@
 - **Website**: xchat-alpha-node.fly.dev
 - **How it works**: Identity is a Nano keypair, posts are signed events on plural relays
 - **Status**: Public beta as of Aug 2026
-- **Source**: github.com/stefanbx/xchat-alpha
+- **Source**: [xchat-alpha repository](https://github.com/stefanbx/xchat-alpha)
 
 ### [WeNano (wenano.net)]
 - **Type**: Social wallet experience with globally distributed spots
 - **How it works**: Earn nano at physical/digital spots
-- **Source**: hub.nano.org/other-services
+- **Source**: [Nano Hub other services](https://hub.nano.org/other-services)
 
 ### [TipNano]
 - **Type**: Android app for earning payouts (tasks, games, surveys, videos)
-- **Source**: hub.nano.org/other-services
+- **Source**: [Nano Hub other services](https://hub.nano.org/other-services)
 
 ### [XnoVerse (xnoverse.com)]
 - **Type**: Content monetization with paywalls using Nano
@@ -40,7 +40,7 @@
 ### [nano-blog (blog.nano.to)]
 - **Type**: Self-hosted crypto paywall blog template
 - **Features**: Cloudflare Pages deployment, Nano address-based paywall
-- **Source**: github.com/fwd/nano-blog
+- **Source**: [Nano blog repository](https://github.com/fwd/nano-blog)
 
 ---
 

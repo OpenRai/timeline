@@ -18,7 +18,7 @@ e
 
 - **Who**: Colin LeMahieu
 
-- **Source**: [Wikipedia](https://en.wikipedia.org/wiki/Nano_(cryptocurrency)),
+- **Source**: [Wikipedia](https://en.wikipedia.org/wiki/Nano_(cryptocurrency))
 
 - **Note**: Inspired by Hashcash, b-money, and earlier crypto concepts
 
@@ -36,7 +36,7 @@ e
 
 - **Who**: Colin LeMahieu
 
-- **Source**: [Wikipedia](https://en.wikipedia.org/wiki/Nano_(cryptocurrency)),
+- **Source**: [Wikipedia](https://en.wikipedia.org/wiki/Nano_(cryptocurrency))
 
 - **Note**: 7M NANO (~5%) set aside as developer fund
 
@@ -54,7 +54,7 @@ y
 
 - **Who**: Francesco Firano, Nano team
 
-- **Source**: Fabian v. LeMahieu court documents
+- **Source**: [Fabian v. LeMahieu (N.D. Cal.)](https://case-law.vlex.com/vid/fabian-v-lemahieu-case-895278914)
 
 ### [Apr 2017] BitGrail exchange launches
 
@@ -62,13 +62,13 @@ y
 
 - **Who**: Francesco Firano
 
-- **Source**: Fabian v. LeMahieu court documents
+- **Source**: [Fabian v. LeMahieu (N.D. Cal.)](https://case-law.vlex.com/vid/fabian-v-lemahieu-case-895278914)
 
 ### [Apr 20, 2017] Official Nano Twitter announces XRB available on BitGrail
 
 - **What**: Official announcement of XRB trading on BitGrail
 
-- **Source**: Fabian v. LeMahieu court documents
+- **Source**: [Fabian v. LeMahieu (N.D. Cal.)](https://case-law.vlex.com/vid/fabian-v-lemahieu-case-895278914)
 
 ### [Jul 2017] BitGrail loses 2.5M NANO (first incident, ~$250K at the time)
 
@@ -76,7 +76,7 @@ y
 
 - **Who**: Francesco Firano
 
-- **Source**: Italian court documents, CoinYQ
+- **Source**: [CoinYQ](https://coinyq.com/stories/nano-raiblocks-captcha-faucet-bitgrail-heist)
 
 ### [Sep 2017] LeMahieu states on Reddit about organic growth
 
@@ -84,7 +84,7 @@ y
 
 - **Who**: Colin LeMahieu
 
-- **Source**: Fabian v. LeMahieu court documents
+- **Source**: [Fabian v. LeMahieu (N.D. Cal.)](https://case-law.vlex.com/vid/fabian-v-lemahieu-case-895278914)
 
 ### [Oct 20, 2017] CAPTCHA faucet closes; 126,248,289 XRB distributed
 
@@ -92,7 +92,7 @@ y
 
 - **Who**: Colin LeMahieu
 
-- **Source**: [Wikipedia](https://en.wikipedia.org/wiki/Nano_(cryptocurrency)),
+- **Source**: [Wikipedia](https://en.wikipedia.org/wiki/Nano_(cryptocurrency))
 
 ### [Oct 2017] 207M XRB burned (sent to unrecoverable address); supply fixed at 133,248,297
 
@@ -100,7 +100,7 @@ y
 
 - **Who**: Colin LeMahieu
 
-- **Source**: [Messari](https://messari.io/project/nano),
+- **Source**: [Messari](https://messari.io/project/nano)
 
 ### [Oct 19–23, 2017] Unauthorized withdrawals from BitGrail account 'bbjn' (9.84M XRB)
 
@@ -108,7 +108,7 @@ y
 
 - **Who**: Francesco Firano
 
-- **Source**: blog.nano.org/bitgrail-insolvency-update-2-11-18
+- **Source**: [Nano Blog (BitGrail Update)](https://blog.nano.org/bitgrail-insolvency-update-2-11-18-9349c9fe1281)
 
 ### [Dec 2017] Firano converts BitGrail central wallet to cold wallet
 
@@ -116,19 +116,19 @@ y
 
 - **Who**: Francesco Firano
 
-- **Source**: CoinGeek, various sources
+- **Source**: [CoinGeek](https://coingeek.com/courts-order-bitgrail-owner-return-investors-funds/), [CoinYQ](https://coinyq.com/stories/nano-raiblocks-captcha-faucet-bitgrail-heist)
 
 ### [Dec 10, 2017] XRB price: ~$0.89
 
 - **What**: Price at start of the bull run
 
-- **Source**: CoinYQ, archived CoinMarketCap
+- **Source**: [CoinYQ](https://coinyq.com/stories/nano-raiblocks-captcha-faucet-bitgrail-heist), [CoinMarketCap: Nano](https://coinmarketcap.com/currencies/nano/)
 
 ### [Nov 2017–Jan 2018] XRB price surges ~41x in ~3 weeks
 
 - **What**: Massive price appreciation
 
-- **Source**: CoinYQ, TechCrunch
+- **Source**: [CoinYQ](https://coinyq.com/stories/nano-raiblocks-captcha-faucet-bitgrail-heist), [TechCrunch](https://techcrunch.com/2018/02/12/bitgrail-hack-nano/)
 
 ### [Jan 2, 2018] XRB price: ~$36.73 (all-time high $37.62)
 
@@ -136,7 +136,7 @@ y
 
 - **Who**: Francesco Firano
 
-- **Source**: Kraken blog, CoinYQ, CoinMarketCap
+- **Source**: [CoinYQ](https://coinyq.com/stories/nano-raiblocks-captcha-faucet-bitgrail-heist), [CoinMarketCap: Nano](https://coinmarketcap.com/currencies/nano/)
 
 ---
 
@@ -152,7 +152,7 @@ n
 
 - **Who**: Nano Core Team
 
-- **Source**: [multiple sources](https://nano.org)
+- **Source**: [Hackernoon: Rebranding](https://hackernoon.com/what-happens-to-my-xrb-after-nano-rebranding-c6492d07cfc9)
 
 ### [2018] Nano Foundation organizational structure is established
 
@@ -163,25 +163,25 @@ n
 
 - **What**: OkEx exchange adds Nano trading pair
 
-- **Source**: blog.nano.org/bitgrail-insolvency-update-2-11-18
+- **Source**: [Nano Blog (BitGrail Update)](https://blog.nano.org/bitgrail-insolvency-update-2-11-18-9349c9fe1281)
 
 ### [Feb 2, 2018] Binance begins trading Nano
 
 - **What**: Binance adds Nano trading pair; 80%+ of volume runs through Binance
 
-- **Source**: blog.nano.org/bitgrail-insolvency-update-2-11-18
+- **Source**: [Nano Blog (BitGrail Update)](https://blog.nano.org/bitgrail-insolvency-update-2-11-18-9349c9fe1281)
 
 ### [Feb 5, 2018] Nano iOS wallet launches (beta)
 
 - **What**: First mobile wallet for Nano
 
-- **Source**: BitcoinMagazine
+- **Source**: [Bitcoin Magazine](https://bitcoinmagazine.com/culture/cryptocurrency-exchanges-170-million-nano-coin-loss-sparks-outrage)
 
 ### [Feb 6, 2018] Nano's first meetup held
 
 - **What**: Community meetup
 
-- **Source**: BitcoinMagazine
+- **Source**: [Bitcoin Magazine](https://bitcoinmagazine.com/culture/cryptocurrency-exchanges-170-million-nano-coin-loss-sparks-outrage)
 
 ### [Feb 8, 2018] Firano informs Nano team of BitGrail insolvency
 
@@ -189,7 +189,7 @@ n
 
 - **Who**: Francesco Firano, Nano Core Team
 
-- **Source**: blog.nano.org/bitgrail-insolvency-update-2-11-18
+- **Source**: [Nano Blog (BitGrail Update)](https://blog.nano.org/bitgrail-insolvency-update-2-11-18-9349c9fe1281)
 
 ### [Feb 9, 2018] BitGrail publicly announces insolvency. 17M NANO (~$170M) lost
 
@@ -197,7 +197,7 @@ n
 
 - **Who**: Francesco Firano
 
-- **Source**: Multiple: bitcoin.com, BitcoinMagazine, TechCrunch, blog.nano.org
+- **Source**: [Bitcoin.com](https://news.bitcoin.com/cryptocurrency-exchange-bitgrail-suspends-operations-losing-170-million-nano/), [Bitcoin Magazine](https://bitcoinmagazine.com/culture/cryptocurrency-exchanges-170-million-nano-coin-loss-sparks-outrage), [TechCrunch](https://techcrunch.com/2018/02/12/bitgrail-hack-nano/), [Nano Blog (BitGrail Update)](https://blog.nano.org/bitgrail-insolvency-update-2-11-18-9349c9fe1281)
 
 ### [Feb 9, 2018] Nano Core Team posts Medium article detailing investigation
 
@@ -205,7 +205,7 @@ n
 
 - **Who**: Nano Core Team
 
-- **Source**: blog.nano.org/bitgrail-insolvency-update-2-11-18
+- **Source**: [Nano Blog (BitGrail Update)](https://blog.nano.org/bitgrail-insolvency-update-2-11-18-9349c9fe1281)
 
 ### [Feb 11, 2018] Nano Core Team releases detailed timeline with on-chain analysis
 
@@ -213,7 +213,7 @@ n
 
 - **Who**: Nano Core Team
 
-- **Source**: blog.nano.org/bitgrail-insolvency-update-2-11-18
+- **Source**: [Nano Blog (BitGrail Update)](https://blog.nano.org/bitgrail-insolvency-update-2-11-18-9349c9fe1281)
 
 ### [May 2, 2018] BitGrail briefly reopens, then ordered closed by Florence court
 
@@ -221,19 +221,19 @@ n
 
 - **Who**: Francesco Firano, Florence court
 
-- **Source**: bitnewsbot.com
+- **Source**: [BitNewsBot](https://bitnewsbot.com/bitgrail-shuts-down-again/)
 
 ### [May 16, 2018] Court decision pending on BitGrail
 
 - **What**: Legal proceedings continue
 
-- **Source**: bitnewsbot.com
+- **Source**: [BitNewsBot](https://bitnewsbot.com/bitgrail-shuts-down-again/)
 
 ### [Jun 5, 2018] Italian court seizes BitGrail's Bitcoin wallets
 
 - **What**: Court seizes BitGrail assets
 
-- **Source**: dcforecasts.com
+- **Source**: [DC Forecasts](https://dcforecasts.com/regulation/italian-court-seizes-crypto-exchange-bitgrails-bitcoin-wallets/)
 
 ### [Sep 2018] NanoWallet.io acquired by BrainBlocks
 
@@ -241,19 +241,19 @@ n
 
 - **Who**: Daniel Brain, Jaime, Miquel
 
-- **Source**: Medium/@nanowallet_io
+- **Source**: [Contemporary BrainBlocks team account](https://www.reddit.com/r/nanocurrency/comments/9r2jvj/why_i_joined_brainblocks_my_journey_from_bitcoin/)
 
 ### [Oct 24, 2018] Accusations against Nano devs for BitGrail hack rejected (NY court)
 
 - **What**: Court clears Nano developers of involvement
 
-- **Source**: cryptonomist.ch
+- **Source**: [Cryptonomist](https://en.cryptonomist.ch/2018/10/24/nano-bitgrail-hack/)
 
 ### [Dec 2018] Nano price ~$1 (down from ~$10 pre-hack)
 
 - **What**: Price crash following BitGrail collapse
 
-- **Source**: [Wikipedia](https://en.wikipedia.org/wiki/Nano_(cryptocurrency)),
+- **Source**: [Wikipedia](https://en.wikipedia.org/wiki/Nano_(cryptocurrency))
 
 - **Note**: Court later finds Firano liable in Jan 2019
 
@@ -269,17 +269,17 @@ n
 
 - **What**: BitGrail-related entities go bankrupt
 
-- **Source**: [multiple sources](https://nano.org)
+- **Source**: [LeapRate](https://leaprate.com/cryptocurrency/exchange/the-continuing-saga-of-bitgrail-and-nano-reaches-a-verdict-in-italian-court/)
 
 ### [Feb 6, 2019] Nano UK meetup held
 
-- **Source**: yir.nano.org/2019
+- **Source**: [Nano Year in Review 2019](https://yir.nano.org/2019/)
 
 ### [Apr 2019] Alex Brola files class-action lawsuit (E.D.N.Y.)
 
 - **What**: Class-action lawsuit against Nano
 
-- **Source**: [Decrypt](https://decrypt.co), [vLex](https://vlex.com)
+- **Source**: [Decrypt: rescue fork lawsuit](https://decrypt.co/6396/nano-cryptocurrency-seeks-dismissal-170-million-rescue-fork-lawsuit)
 
 ### [Sep 8, 2019] NanoWallet.io regains control from BrainBlocks
 
@@ -287,21 +287,21 @@ n
 
 - **Who**: Jaime, Miquel
 
-- **Source**: Medium/@nanowallet_io
+- **Source**: [NanoWallet.io update](https://medium.com/@nanowallet_io/update-regarding-nanowallet-io-9cdb7286c8)
 
 ### [Oct 2019] London meetup held
 
-- **Source**: yir.nano.org/2019
+- **Source**: [Nano Year in Review 2019](https://yir.nano.org/2019/)
 
 ### [Nov 6, 2019] Kraken lists Nano (NANO)
 
 - **What**: Major exchange Kraken adds Nano trading
 
-- **Source**: [Kraken Blog](https://blog.kraken.com), [The Coins Post](https://thecoinspost.com)
+- **Source**: [Kraken listing](https://blog.kraken.com/news/nano-trading-starts-on-kraken)
 
 ### [Nov 2019] Nano UK meetup — first since 2019
 
-- **Source**: yir.nano.org/2019
+- **Source**: [Nano Year in Review 2019](https://yir.nano.org/2019/)
 
 ### [Dec 17, 2019] Nano Wallet Company announces apps shutting down Feb 10, 2020
 
@@ -309,11 +309,11 @@ n
 
 - **Who**: Troy and NWC team
 
-- **Source**: Medium/@nanowalletco
+- **Source**: [NWC apps shutdown](https://medium.com/@nanowalletco/nano-wallet-company-apps-shutting-down-on-february-10th-2020-f5569e46f9e8)
 
 ### [Jan 13, 2020] Nano community AMA
 
-- **Source**: Coindar
+- **Source**: [Coindar Nano event calendar](https://coindar.org/en/coin/nano/calendar)
 
 ### [Feb 10, 2020] Nano Wallet Company apps (iOS/Android/Desktop) fully shut down
 
@@ -321,25 +321,25 @@ n
 
 - **Who**: Troy and NWC team
 
-- **Source**: Medium/@nanowalletco
+- **Source**: [NWC apps shutdown](https://medium.com/@nanowalletco/nano-wallet-company-apps-shutting-down-on-february-10th-2020-f5569e46f9e8)
 
 ### [Mar 5, 2020] Bidali integrates Nano (gift cards, top-ups in 140 countries)
 
 - **What**: Payment integration with Nano
 
-- **Source**: Medium/Bidali spotlight
+- **Source**: [Bidali spotlight](https://medium.com/@ajohnson_83800/nano-ecosystem-spotlight-bidali-2ea8ea553d0a)
 
 ### [Mar 10, 2020] Binance provides Nano fiat onramp (Visa/Mastercard)
 
 - **What**: Fiat onramp via Binance
 
-- **Source**: blog.nano.org
+- **Source**: [Nano Digest (Mar 2020)](https://blog.nano.org/nano-digest-nano-community-project-award-binance-fiat-onramp-bidali-spotlight-6d1999499dd7)
 
 ### [May 1, 2020] Nano available in Brave browser (12M+ MAU users) via Binance widget
 
 - **What**: Major browser integration
 
-- **Source**: blog.nano.org
+- **Source**: [Brave browser integration](https://blog.nano.org/nano-now-available-inside-brave-browser-c32eb29a97ed)
 
 ### [Aug 12, 2020] NanoWallet.io announces shutdown (3-phase, 9 months)
 
@@ -347,23 +347,23 @@ n
 
 - **Who**: Jaime, Miquel
 
-- **Source**: Medium/@nanowallet_io
+- **Source**: [NanoWallet.io shutdown announcement](https://medium.com/@nanowallet_io/important-announcement-nanowallet-io-will-cease-operations-in-the-close-future-27352a11644d)
 
 ### [Oct 22, 2020] The Nano Center publishes community call to action
 
-- **Source**: Medium/The Nano Center
+- **Source**: [Nano Community Call to Action](https://medium.com/the-nano-center/a-community-call-to-action-5a61fb188057)
 
 ### [Dec 24, 2020] P2PoW rebrands from "Delegated Proof of Work" after winning NanoJam 2019
 
 - **What**: PoW delegation service rebrands
 
-- **Source**: Medium/@anarkrypto
+- **Source**: [P2PoW](https://anarkrypto.medium.com/nano-p2pow-d9c839a7ec49)
 
 ### [2020] V21 "Athena" release with PoW difficulty increase (8x)
 
 - **What**: Major node upgrade increasing PoW difficulty
 
-- **Source**: yir.nano.org/2020
+- **Source**: [Nano Year in Review 2020](https://yir.nano.org/2020)
 
 ---
 
@@ -375,7 +375,7 @@ t
 
 ### [Jan 11, 2021] Unreal Nano Lite transaction visualizer launched
 
-- **Source**: blog.nano.org
+- **Source**: [Unreal Nano Lite announcement](https://blog.nano.org/announcing-unreal-nano-lite-transaction-visualizer-49a7d76acdb5)
 
 ### [Feb 1, 2021] BrainBlocks open-sources code
 
@@ -383,83 +383,83 @@ t
 
 - **Who**: Daniel Brain, Ty Schenk, Angus Russell, Andrei
 
-- **Source**: Medium/Daniel Brain
+- **Source**: [BrainBlocks open source](https://bluepnume.medium.com/the-next-chapter-of-brainblocks-open-source-2a6c62c50b2c)
 
 ### [Mar 2021] DoS/spam attack on Nano network — 5.5M accounts over 5 years → 20M in 10 days
 
 - **What**: Massive spam attack creates millions of accounts to bloat the ledger
 
-- **Source**: [multiple sources](https://nano.org)
+- **Source**: [DoS attack V21.3 fixes](https://blog.nano.org/recent-dos-nano-network-attack-and-v21-3-fixes-97b9b7297f9), [CoinDesk: Network flooded](https://coindesk.com/tech/2021/03/11/nanos-network-flooded-with-spam-nodes-out-of-sync)
 
 ### [Mar 11, 2021] Network flooded with spam, nodes out of sync. 4.6M transactions in 24h
 
 - **What**: Spam attack peak
 
-- **Source**: [multiple sources](https://nano.org)
+- **Source**: [CoinDesk: Network flooded](https://coindesk.com/tech/2021/03/11/nanos-network-flooded-with-spam-nodes-out-of-sync)
 
 ### [Mar 18, 2021] V21.3 released with DoS mitigation patches
 
 - **What**: Emergency patch for spam attack
 
-- **Source**: blog.nano.org
+- **Source**: [DoS attack V21.3 fixes](https://blog.nano.org/recent-dos-nano-network-attack-and-v21-3-fixes-97b9b7297f9)
 
 ### [Mar 2021] V22 node development targeted with fixes
 
-- **Source**: blog.nano.org
+- **Source**: [Nano node V22 release notes](https://github.com/nanocurrency/nano-node/releases/tag/V22.0)
 
 ### [Mar 30, 2021] Nano Digest — new exchanges (AirTM, Monnos, Swyftx), Natrium 100k downloads
 
-- **Source**: blog.nano.org
+- **Source**: [Nano Digest (Mar 2021)](https://blog.nano.org/nano-digest-new-exchanges-development-updates-partnerships-team-updates-and-more-510d65e15f65)
 
 ### [Apr 2021] Vixxi launched (micro-subscriptions powered by Nano)
 
-- **Source**: Medium/@tjldev
+- **Source**: [Vixxi](https://medium.com/@tjldev/introducing-vixxi-1fcb1dd30dc3)
 
 ### [Jul 2, 2021] ViNo Gateway project announced (Nano↔Vite exchange)
 
-- **Source**: Medium
+- **Source**: [ViNo Gateway](https://undershare.medium.com/how-its-going-open-source-project-to-get-nano-trading-pairs-on-vitex-exchange-vino-gateway-45457cd22f28)
 
 ### [Jul 20, 2021] NanoDrop open-source faucet launched
 
-- **Source**: Medium/@anarkrypto
+- **Source**: [NanoDrop](https://anarkrypto.medium.com/introducing-nanodrop-io-373e50b728a3)
 
 ### [Aug 8, 2021] Vixxi published
 
-- **Source**: Medium/@tjldev
+- **Source**: [Vixxi](https://medium.com/@tjldev/introducing-vixxi-1fcb1dd30dc3)
 
 ### [Nov 2021] Nano adopts XNO ticker and Ӿ symbol for ISO compliance
 
 - **What**: Ticker change from NANO to XNO; symbol Ӿ adopted
 
-- **Source**: [multiple sources](https://nano.org)
+- **Source**: [Nano Foundation ticker announcement](https://nano.org/blog/say-hello-to-xno)
 
 ### [Oct 2021] Nano Community Project Award launched ($1000/mo grants)
 
 - **What**: Monthly grants for community projects
 
-- **Source**: blog.nano.org
+- **Source**: [The Nano Center project award announcement](https://medium.com/the-nano-center/may-nano-community-project-award-83c23ef2f124)
 
 ### [2022] Second major spam/DoS attack starting mid-April 2022
 
-- **Source**: blog.nano.org (V23.1 fixes)
+- **Source**: [DDoS V23.1 fixes](https://blog.nano.org/current-ddos-nano-network-attack-and-v23-1-fixes-a33c8dea6adc)
 
 ### [May 19, 2022] V23.1 released with 5 patches for DDoS attack vectors
 
-- **Source**: blog.nano.org
+- **Source**: [DDoS V23.1 fixes](https://blog.nano.org/current-ddos-nano-network-attack-and-v23-1-fixes-a33c8dea6adc)
 
 ### [2022] V23 "Follis" releases (V23.0, V23.1, V23.2, V23.3)
 
-- **Source**: yir.nano.org/2022
+- **Source**: [Nano Year in Review 2022](https://yir.nano.org/2022)
 
 ### [Mar 25, 2022] Kakele Online test server launches with Nano integration
 
 - **Who**: Kakele Online team
 
-- **Source**: blog.nano.org
+- **Source**: [Kakele Online](https://blog.nano.org/how-kakele-online-uses-nano-to-power-in-game-transactions-and-play-to-earn-funct--b8bf0a5e)
 
 ### [Apr 2, 2022] Kakele Online patch 4.1 opens to public
 
-- **Source**: blog.nano.org
+- **Source**: [Kakele Online](https://blog.nano.org/how-kakele-online-uses-nano-to-power-in-game-transactions-and-play-to-earn-funct--b8bf0a5e)
 
 ### [Aug 13, 2022] First London meetup since 2019
 
@@ -476,27 +476,27 @@ t
 
 - **Who**: Gustav Schauwecker
 
-- **Source**: yir.nano.org/2022
+- **Source**: [Nano Year in Review 2022](https://yir.nano.org/2022)
 
 ### [Oct 2022] Nanobyte browser wallet announced
 
-- **Source**: Medium/@charlie_51843
+- **Source**: [Nanobyte announcement](https://medium.com/@charlie_51843/introducing-nanobyte-333251a39fd3)
 
 ### [Oct 2022] Kakele Online at Brasil Game Show (BGS 2022)
 
-- **Source**: yir.nano.org/2022
+- **Source**: [Nano Year in Review 2022](https://yir.nano.org/2022)
 
 ### [2022] V24 "Siglos" testing begins
 
-- **Source**: yir.nano.org/2022
+- **Source**: [Nano Year in Review 2022](https://yir.nano.org/2022)
 
 ### [2022] SendNano launched (Twitter-based Nano sending)
 
-- **Source**: yir.nano.org/2022
+- **Source**: [Nano Year in Review 2022](https://yir.nano.org/2022)
 
 ### [2022] NanoHub ecosystem page launched
 
-- **Source**: hub.nano.org
+- **Source**: [Nano Hub](https://hub.nano.org/)
 
 ### [2022] Trustable publicly revealed; community debates CBDC concerns
 
@@ -504,7 +504,7 @@ t
 - **Who**: George Coxon (clarified NF is not behind Trustable but some members collaborate), Colin LeMahieu (endorsed open-source vendor model)
 - **Key quotes**: George Coxon — "It's not nano or NF launching a stack for CBDCs, but Trustable." Colin LeMahieu — "The model is mutually beneficial because it directs development resources to the codebase through separate commercial interests."
 - **Note**: In the Sep 2022 introduction and Q&A, the team described a proposed back-end settlement flow involving digitized fiat or gold assets and Nano settlement. This was a proposal, not evidence that a product launched.
-- **Source**: [Cointimes article (Jul 2022)](https://cointimes.com.br/colaboracao-entre-nano-e-trustable-gera-debates-na-comunidade-entenda/), [Trustable introduction and Q&A](https://www.youtube.com/watch?v=N-9qIQLVggg), FXEmpire interview with George Coxon, r/nanocurrency discussions
+- **Source**: [Cointimes article (Jul 2022)](https://cointimes.com.br/colaboracao-entre-nano-e-trustable-gera-debates-na-comunidade-entenda/), [Trustable introduction and Q&A](https://www.youtube.com/watch?v=N-9qIQLVggg), [Trustable community discussion](https://www.reddit.com/r/nanocurrency/comments/14e7uwh/trustable/)
 
 ---
 
@@ -519,7 +519,7 @@ e
 - **What**: Foundation shifts from paid team to volunteer coordination. Driven by loss of Trustable funding.
 - **Why**: Nano Foundation was funded through building services for Trustable (a private company using Nano's codebase). Trustable encountered regulatory setbacks and failed to secure VC funding (FTX fiasco soured investor appetite). Scaling of Trustable put on hold at beginning of 2023.
 - **Context**: Trustable was a private company (Duncan MacInnes / 465 Digital Investments) proposing Forex liquidity network, commodities exchange, and commercial wallet using Nano's codebase. Some NF members were in contact/collaboration with Trustable.
-- **Source**: [Nano Foundation blog (Oct 10, 2023)](https://blog.nano.org/the-nano-foundation-takes-a-step-forward-on-its-open-source-journey-e7ab0de6e881), Wikipedia
+- **Source**: [Nano Foundation blog (Oct 10, 2023)](https://blog.nano.org/the-nano-foundation-takes-a-step-forward-on-its-open-source-journey-e7ab0de6e881)
 
 ### [2023] Duncan MacInnes posts a Trustable status update on r/nanocurrency
 
@@ -535,13 +535,13 @@ e
 
 ### [Jun 23, 2023] University outreach session in Arua, Uganda
 
-- **Source**: Coindar
+- **Source**: [Coindar Nano event calendar](https://coindar.org/en/coin/nano/calendar)
 
 ### [Jun 2023] Berlin Web3 conference (Colin LeMahieu speaking)
 
 - **Who**: Colin LeMahieu
 
-- **Source**: Coindar
+- **Source**: [Coindar Nano event calendar](https://coindar.org/en/coin/nano/calendar)
 
 ### [Jun 28, 2023] George Coxon attends Reset Connect sustainability conference
 
@@ -551,7 +551,7 @@ e
 
 ### [2023] V23.1 patches address RocksDB issues; LMDB recommended for production
 
-- **Source**: blog.nano.org
+- **Source**: [V23.1 release notes](https://github.com/nanocurrency/nano-node/releases/tag/V23.1)
 
 ### [2023] RsNano update reports roughly 40% of the Rust port complete
 
@@ -561,13 +561,13 @@ e
 
 ### [2023] Nano blog relaunched on nano.org
 
-- **Source**: yir.nano.org/2022
+- **Source**: [Nano Year in Review 2022](https://yir.nano.org/2022)
 
 ### [Aug 19, 2023] Nault v1.18.2 released — last release ever (55 releases total, 282 stars, 30 contributors)
 
 - **What**: Final Nault release. Project stalls after this.
 - **Who**: Joohansson, BitDesert, keerifox
-- **Source**: GitHub
+- **Source**: [Nault v1.18.2 release](https://github.com/Nault/Nault/releases/tag/v1.18.2)
 - **Note**: No new releases after this date; 100+ open issues remain
 
 ### [Oct 10, 2023] Nano Foundation blog confirms Trustable funding failure; volunteer model adopted
@@ -585,7 +585,7 @@ e
 
 ### [Dec 4, 2023] ARU Cambridge panel discussion
 
-- **Source**: Coindar
+- **Source**: [Coindar Nano event calendar](https://coindar.org/en/coin/nano/calendar)
 
 ### [Dec 18, 2023] Nano Foundation demonstrates Nano payments on NanoGPT's web service
 
@@ -594,11 +594,11 @@ e
 
 ### [Jan 2024] Community AMA on X
 
-- **Source**: Coindar
+- **Source**: [Coindar Nano event calendar](https://coindar.org/en/coin/nano/calendar)
 
 ### [Mar 9, 2024] Community call
 
-- **Source**: Coindar
+- **Source**: [Coindar Nano event calendar](https://coindar.org/en/coin/nano/calendar)
 
 ### [Jul 2, 2024] V27 beta testing reports faster confirmation under load
 
@@ -612,11 +612,11 @@ e
 
 ### [Sep 10, 2024] Node v27.1 "Denarius" released
 
-- **Source**: Coindar
+- **Source**: [Nano node V27.1 release notes](https://github.com/nanocurrency/nano-node/releases/tag/V27.1)
 
 ### [Nov 6, 2024] Luxembourg City meetup
 
-- **Source**: Coindar
+- **Source**: [Coindar Nano event calendar](https://coindar.org/en/coin/nano/calendar)
 
 ---
 
@@ -628,19 +628,19 @@ s
 
 ### [Feb 19, 2025] AMA on X with StealthEX
 
-- **Source**: Coindar
+- **Source**: [Coindar event record](https://coindar.org/en/event/nano-to-hold-ama-on-x-on-february-19th-126132)
 
 ### [Apr 4, 2025] Community call
 
-- **Source**: Coindar
+- **Source**: [Coindar event record](https://coindar.org/en/event/nano-to-host-community-call-on-april-4th-128529)
 
 ### [Apr 23, 2025] Coins.ph lists Nano (XNO)
 
-- **Source**: Coindar
+- **Source**: [Coindar event record](https://coindar.org/en/event/nano-to-be-listed-on-coinsph-129568)
 
 ### [Apr 30, 2025] Nanex exchange shuts down (operated Jan 2018–Apr 2025)
 
-- **Source**: [Multiple reviews](https://coinmarketcap.com/currencies/nano/)
+- **Source**: [Nanex Review (glavx)](https://glavx.org/nanex-crypto-exchange-review-what-happened-and-why-it-closed), [Nanex Review (soho19)](https://soho19.org/nanex-crypto-exchange-review-history-features-and-why-it-shut-down)
 
 ### [May 2025] TROPIC01 secure element arrives — Strawberry Labs building dedicated Nano Foundation hardware wallet using open-source RISC-V chip
 
@@ -648,7 +648,7 @@ s
 
 - **Who**: Chirag Asarpota, Strawberry Labs
 
-- **Source**: LinkedIn, Chirag Asarpota
+- **Source**: [Tropic Square TROPIC01 announcement](https://www.tropicsquare.com/news-and-events/tropic-square-tropic01-open-architecture-tamper-proof-risc-v-secure-element), Chirag Asarpota (LinkedIn post not located)
 
 ### [Jun 5, 2025] KuCoin "World Premiere" listing of Nano
 
@@ -656,28 +656,28 @@ s
 
 ### [Jun 20, 2025] OKX delists Nano
 
-- **Source**: Coindar
+- **Source**: [Coindar event record](https://coindar.org/en/event/nano-to-be-delisted-from-okx-on-june-20th-131704)
 
 ### [Jul 10, 2025] BaltEX lists Nano
 
-- **Source**: Coindar
+- **Source**: [Coindar event record](https://coindar.org/en/event/nano-to-be-listed-on-baltex-132688)
 
 ### [Sep 7, 2025] Nano integrated with Sleap.io travel bookings
 
-- **Source**: CertiK Skynet
+- **Source**: [CertiK Skynet](https://skynet.certik.com/projects/nano)
 
 ### [Sep 15, 2025] Node v28.2 released (removes legacy bootstrapper, Bounded Block Backlog, Traffic Shaping, RocksDB V9.7.2)
 
-- **Source**: [Messari](https://messari.io/project/nano),
+- **Source**: [Nano node V28.2 release notes](https://github.com/nanocurrency/nano-node/releases/tag/V28.2)
 
 ### [Sep 16, 2025] Native XNO integration on Gate.io
 
-- **Source**: CertiK Skynet
+- **Source**: [Nano Foundation integration announcement](https://nano.org/en/news/gate-have-natively-integrated-nano-xno-with-a-usdt-pair--c4524661)
 
 ### [Oct 4, 2025] Amsterdam meetup (10th anniversary)
 
 - **What**: Meetup presentations included NanoStandard, a community-built Nano analytics site proposing transaction, account, and network dashboards. The recording was published Oct 5; that upload date is not the meetup date.
-- **Source**: [Coindar](https://coindar.org), [NanoStandard presentation](https://www.youtube.com/watch?v=-O5SrvySBkg)
+- **Source**: [Coindar Amsterdam meetup](https://coindar.org/en/event/nano-to-host-meetup-in-amsterdam-on-october-4th-132700), [NanoStandard presentation](https://www.youtube.com/watch?v=-O5SrvySBkg)
 
 ### [Oct 2025] BizMerchant 2025 event (300+ entrepreneurs, Africa focus)
 
@@ -685,15 +685,15 @@ s
 
 ### [Jun 12, 2026] Binance delists XNO from Margin and Loan services
 
-- **Source**: Binance official announcement
+- **Source**: [Binance margin and loan delisting report](https://www.binance.com/en/square/post/06-08-2026-binance-to-delist-xno-iq-quick-and-dgb-from-margin-and-loan-services-331864597906034)
 
 ### [Jul 1, 2026] AscendEX ceases all operations (MiCA, no authorization)
 
-- **Source**: AscendEX announcement
+- **Source**: [CryptoSlate report on the AscendEX shutdown](https://cryptoslate.com/ascendex-shuts-down-after-mica-miss-and-warns-some-withdrawals-may-not-be-processed/)
 
 ### [Jul 23, 2026] BitMEX announces closure (Sep 23, 2026) — after 11 years
 
-- **Source**: BitMEX blog, CoinDesk
+- **Source**: [Cinco Días report on the BitMEX closure](https://cincodias.elpais.com/criptoactivos/2026-07-29/auge-y-caida-de-bitmex-la-plataforma-pionera-en-futuros-perpetuos-que-ahora-echa-el-cierre.html)
 
 ### [Aug 28, 2026] ChangeNOW/NOWPayments confirms delisting of Nano
 
@@ -709,21 +709,21 @@ s
 
 ### [Jul 26, 2026] BitMart announces wind-down (Jan 31, 2027) — after 9 years
 
-- **Source**: CoinDesk, BitMart announcement
+- **Source**: [Unbanked disclosure of BitMart announcement](https://www2.jpx.co.jp/disc/87460/140120260728500635.pdf)
 
 ### [Sep 1, 2026] CoinEx discontinues EEA services (MiCA enforcement)
 
-- **Source**: CoinEx official announcement
+- **Source**: [CoinEx restricted regions notice](https://www.coinex.com/en/announcements/detail/50668543114004)
 
 ### [Sep 15, 2026] **CoinEx announces complete shutdown** — after 9 years (founded Dec 2017)
 
 - **What**: Crypto exchange ceases all operations. XNO (XNO/USDT, XNO/BTC) delisted as part of complete shutdown. Withdrawals open until Dec 22, 2026.
 - **Who**: Haipo Yang (founder, ViaBTC Pool)
-- **Source**: CoinEx announcement, CoinTelegraph, CoinDesk, CoinPedia, Cointelegraph
+- **Source**: [CoinEx shutdown notice](https://www.coinex.com/en/announcements/detail/53539656293908), [Cointelegraph shutdown report](https://cointelegraph.com/news/coinex-cease-operation-citing-significant-crypto-contraction)
 
 ### [Sep 29, 2026] CoinEx spot trading ceases; CSC and OneSwap shut down
 
-- **Source**: CoinEx announcement
+- **Source**: [CoinEx shutdown notice](https://www.coinex.com/en/announcements/detail/53539656293908)
 
 ## Era: Late 2026 (2026–2026)
 
@@ -753,21 +753,21 @@ s
 
 ### [Dec 22, 2026] CoinEx withdrawals scheduled to close; exchange expected to cease operations
 
-- **Source**: CoinEx announcement
+- **Source**: [CoinEx shutdown notice](https://www.coinex.com/en/announcements/detail/53539656293908)
 
 ### [Oct 16, 2025] Flipsuite integration (Discord bot)
 
-- **Source**: Coindar
+- **Source**: [Coindar Nano event calendar](https://coindar.org/en/coin/nano/calendar)
 
 ### [Nov 12, 2025] Nano listed on additional platforms
 
-- **Source**: Coindar
+- **Source**: [Coindar Nano event calendar](https://coindar.org/en/coin/nano/calendar)
 
 ### [2025] NanoGPT platform processes payments; Nano ranked #2 payment method (after Monero)
 
 - **Who**: Milan de Reede
 
-- **Source**: nano-gpt.com
+- **Source**: [NanoGPT 2025 review](https://nano-gpt.com/blog/2025-year-in-review-payment-stats)
 
 ### [2025] x402 protocol infrastructure deployed on Nano mainnet (<90 days)
 
@@ -775,61 +775,61 @@ s
 
 ### [2026] AI agents transacting on Nano mainnet
 
-- **Source**: [Messari](https://messari.io/project/nano)
+- **Source**: [Nano Foundation 2026 ecosystem roundup](https://nano.org/blog/nano-ecosystem-round-up-of-2026-so-far)
 
 ### [2026] NanoGPT, NanoRoute, x402nano developer hub launched
 
-- **Source**: [Messari](https://messari.io/project/nano)
+- **Source**: [Nano Foundation 2026 ecosystem roundup](https://nano.org/blog/nano-ecosystem-round-up-of-2026-so-far)
 
 ### [Jan 29, 2026] BerryPay CLI published (npm `berrypay`, v0.2.1, 7 releases in one day) — Nano wallet CLI for AI agents by Strawberry Labs
 
 - **Who**: Chirag Asarpota, Strawberry Labs
 
-- **Source**: npm, GitHub
+- **Source**: [BerryPay on npm](https://www.npmjs.com/package/berrypay), [BerryPay CLI repository](https://github.com/strawberry-labs/berrypay-cli)
 
 ### [Apr 2026] BitGrail bankruptcy concluded (Mar 16, 2026). Firano offers 4.2M NANO settlement
 
 - **Who**: Francesco Firano
 
-- **Source**: [CoinSpectator](https://coinspectator.com)
+- **Source**: [CoinSpectator](https://coinspectator.com/mainstream/2026/04/24/bitgrail-exchange-hack-update-firano-offered-4-2m-nano-in-exchange-for-dropping-legal-claims-proposal-rejected/)
 
 ### [2026] Node v29 "Piotric" in development (ledger integrity focus)
 
-- **Source**: [Messari](https://messari.io/project/nano)
+- **Source**: [Nano Foundation 2026 ecosystem roundup](https://nano.org/blog/nano-ecosystem-round-up-of-2026-so-far)
 
 ### [Sep 2026] nanopay JS/TS toolkit published (npm `nanopay`, v0.2.0) by Chirag Asarpota — wallets, keys, blocks, PoW, confirmations. Defaults to BerryPay RPC. 393 weekly downloads
 
 - **Who**: Chirag Asarpota, Strawberry Labs
 
-- **Source**: npm, GitHub, Discord
+- **Source**: [nanopay v0.2.0 on npm](https://www.npmjs.com/package/nanopay/v/0.2.0), [nanopay repository](https://github.com/chiragasarpota/nanopay)
 
 ### [Sep 2026] XNOPay ecosystem active — POS app on iOS/Android, Faucet, Ramp, Explorer, PoW API, Payment Processor (waitlist)
 
 - **Who**: Chirag Asarpota, Strawberry Labs
 
-- **Source**: xnopay.com, App Store, Google Play
+- **Source**: [XNOPay](https://www.xnopay.com/)
 
 ### [Sep 2026] Strawberry Labs LLC — 6 employees (UAE/India), 37 GitHub repos, enterprise AI + Nano infrastructure
 
 - **Who**: Chirag Asarpota
 
-- **Source**: LinkedIn, GitHub
+- **Source**: [Strawberry Labs GitHub organization](https://github.com/strawberry-labs)
 
 ### [Sep 2026] Berry (self-hosted enterprise AI assistant) — 237 commits, Docker/K8s deployable
 
 - **Who**: Strawberry Labs
 
-- **Source**: GitHub strawberry-labs/berry
+- **Source**: [Berry repository](https://github.com/strawberry-labs/berry)
 
 ### [Sep 2026] BerryCrawl — Web access SDKs for Rust, Swift, .NET, Java, PHP, Ruby, Go, Python
 
 - **Who**: Strawberry Labs
 
-- **Source**: GitHub strawberry-labs
+- **Source**: [Strawberry Labs repositories](https://github.com/strawberry-labs?tab=repositories)
 
 ### [Sep 2026] BerryPay CLI AI Agent Skill released
 
-- **Source**: GitHub, skillsplayground.com
+- **Source**: [BerryPay agent skill](https://github.com/strawberry-labs/berrypay-cli/tree/main/skills/berrypay), [SkillsCat listing](https://skills.cat/skills/strawberry-labs/berrypay-cli/berrypay)
 
 ---
 
