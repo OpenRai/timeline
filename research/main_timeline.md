@@ -727,6 +727,12 @@ s
 
 ## Era: Late 2026 (2026–2026)
 
+### [Oct 16, 2026] Nano.org and Nano Hub launch redesigned websites
+
+- **What**: The Nano team announced that the redesigned main website and ecosystem hub were live. Updates to the documentation and asset sites were described as follow-up work.
+- **Who**: Nano Foundation
+- **Source**: [Redesign announcement](https://www.reddit.com/r/nanocurrency/comments/1x7saad/redesign_of_nanoorg_and_hubnanoorg_is_now_live/), [Nano website](https://nano.org/), [Nano Hub](https://hub.nano.org/)
+
 ### [Nov 17, 2026] BLOX halts new Nano purchases while monitoring XNO liquidity
 
 - **What**: Dutch crypto platform BLOX said it was keeping Nano available but disabled new purchases as a precaution while it monitored trading volume, liquidity, and exchange support. This followed its September addition of Nano to a broader monitoring list.

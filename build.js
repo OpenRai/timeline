@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const fs = require('fs');
 const path = require('path');
+const { createHash } = require('node:crypto');
 
 const RESEARCH_DIR = path.join(__dirname, 'research');
 const OUTPUT_DIR = __dirname;
@@ -52,6 +53,17 @@ function parseAll() {
 }
 
 allEvents.sort((a, b) => parseDate(a.date) - parseDate(b.date));
+
+  const eventIds = new Map();
+  for (const event of allEvents) {
+    const slug = event.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const digest = createHash('sha256').update(event.date + '\n' + event.title).digest('hex').slice(0, 12);
+    const base = 'event-' + slug.slice(0, 60).replace(/-$/, '') + '-' + digest;
+    const occurrence = (eventIds.get(base) || 0) + 1;
+    eventIds.set(base, occurrence);
+    event.id = occurrence === 1 ? base : base + '-' + occurrence;
+  }
+
 
   return { eras: allEras, entities: allEntities, crossRefs: allCrossRefs, events: allEvents };
 }
@@ -221,7 +233,7 @@ function genJSInline() {
 var MARKDOWN_LINK = ${markdownLink};
 var renderInlineMarkdown = ${renderInlineMarkdown};
 var Timeline={
-  el:null,panel:null,toast:null,currentFilter:'all',data:[],
+  el:null,panel:null,toast:null,currentFilter:'all',data:[],hideTimer:null,
   init:function(cfg){
     this.el=document.getElementById(cfg.timelineId||'timeline');
     this.panel=document.getElementById(cfg.panelId||'detail-panel');
@@ -229,6 +241,7 @@ var Timeline={
     this.data=cfg.data||DATA.events;
     this.bindEvents();
     this.render(this.data);
+    this.openPermalink();
   },
   cat:function(evt){
     var t=(evt.title+' '+(evt.fields['What']||'')).toLowerCase();
@@ -258,13 +271,13 @@ var Timeline={
       self.el.appendChild(yd);
       var ym=document.createElement('div');ym.className='year-months';
       byYear[year].forEach(function(evt){
-        var row=document.createElement('div');row.className='timeline-row';row.dataset.cat=self.cat(evt);row.dataset.idx=events.indexOf(evt);
+        var row=document.createElement('div');row.className='timeline-row';row.dataset.cat=self.cat(evt);row.dataset.eventId=evt.id;
         var node=document.createElement('div');node.className='timeline-node';
         var c=document.createElement('button');c.type='button';c.className='timeline-content';
         var what=evt.fields['What']||'';var who=evt.fields['Who']||'';
         var tags=self.categoryPill(self.cat(evt));
         if(who)tags+='<span class="event-tag">'+self.esc(who.substring(0,40))+'</span>';
-        c.innerHTML='<div class="event-date">'+self.esc(evt.date)+'</div><div class="event-title">'+renderInlineMarkdown(evt.title,self.esc)+'</div><div class="event-what">'+renderInlineMarkdown(what.substring(0,200)+(what.length>200?'...':''),self.esc)+'</div><div class="event-meta">'+tags+'</div>';
+        c.innerHTML='<span class="event-date">'+self.esc(evt.date)+'</span><span class="event-title">'+renderInlineMarkdown(evt.title,self.esc)+'</span><span class="event-what">'+renderInlineMarkdown(what.substring(0,200)+(what.length>200?'...':''),self.esc)+'</span><span class="event-meta">'+tags+'</span>';
         c.addEventListener('click',function(){self.show(evt)});
         node.addEventListener('click',function(){self.show(evt)});
         ym.appendChild(row);row.appendChild(node);row.appendChild(c);
@@ -283,6 +296,9 @@ var Timeline={
   },
   show:function(evt){
     if(!this.panel)return;
+    clearTimeout(this.hideTimer);
+    this.panel.classList.remove('permalink-context');
+    this.panel.removeAttribute('inert');
     var f='';
     var self=this;
     var fields=evt.fields;
@@ -296,10 +312,39 @@ var Timeline={
         f+='<div class="detail-field"><div class="field-label">'+self.esc(k)+'</div><div class="field-value">'+renderInlineMarkdown(v,self.esc,function(label,url){return self.sourceLink(label,url)})+'</div></div>';
       }
     }
-    this.panel.innerHTML='<button class="close-btn" onclick="Timeline.close()">&times;</button><div class="detail-date">'+self.esc(evt.date)+'</div><h2>'+renderInlineMarkdown(evt.title,this.esc)+'</h2>'+this.categoryPill(this.cat(evt))+'<div style="margin-bottom:8px;color:var(--text-dim);font-size:.8rem">Era: '+this.esc(evt.era)+'</div>'+f;
+    this.panel.innerHTML='<button class="close-btn" type="button" aria-label="Close event details">&times;</button><div class="detail-date">'+self.esc(evt.date)+'</div><h2>'+renderInlineMarkdown(evt.title,this.esc)+'</h2>'+this.categoryPill(this.cat(evt))+'<div style="margin-bottom:8px;color:var(--text-dim);font-size:.8rem">Era: '+this.esc(evt.era)+'</div><a class="event-permalink" href="#'+this.esc(evt.id)+'">Permalink to this event</a>'+f;
     this.panel.classList.remove('hidden');this.panel.classList.add('visible');
   },
-  close:function(){if(this.panel){this.panel.classList.remove('visible');var panel=this.panel;setTimeout(function(){panel.classList.add('hidden')},350)}},
+  openPermalink:function(){
+    var self=this;
+    var id=window.location.hash.slice(1);
+    var event=this.data.find(function(entry){return entry.id===id});
+    if(!event||!this.el||!this.panel)return;
+    if(this.currentFilter!=='all')this.filter('all');
+    this.show(event);
+    this.panel.classList.add('permalink-context');
+
+    // Use the displayed order across year boundaries and keep native fragment
+    // scrolling from replacing the contextual position.
+    var rows=Array.from(this.el.querySelectorAll('.timeline-row'));
+    var index=rows.findIndex(function(row){return row.dataset.eventId===event.id});
+    if(index<0)return;
+    var preceding=window.matchMedia('(max-width: 800px)').matches?1:2;
+    var context=rows[Math.max(0,index-preceding)];
+    window.requestAnimationFrame(function(){
+      if(window.location.hash.slice(1)===id && self.panel.classList.contains('visible')){
+        context.scrollIntoView({block:'start',behavior:'instant'});
+      }
+    });
+  },
+  close:function(){
+    if(!this.panel||!this.panel.classList.contains('visible'))return;
+    this.panel.classList.remove('visible');
+    this.panel.setAttribute('inert','');
+    var panel=this.panel;
+    clearTimeout(this.hideTimer);
+    this.hideTimer=setTimeout(function(){panel.classList.add('hidden')},350);
+  },
   filter:function(cat){
     this.currentFilter=cat;
     var btns=document.querySelectorAll('.filter-btn');
@@ -318,8 +363,20 @@ var Timeline={
     var btns=document.querySelectorAll('.filter-btn');
     for(var i=0;i<btns.length;i++){(function(btn){btns[i].addEventListener('click',function(){self.filter(btn.dataset.filter)})})(btns[i])}
     document.addEventListener('click',function(e){if(!e.target.closest('#detail-panel')&&!e.target.closest('.timeline-content')&&!e.target.closest('.timeline-node'))self.close()});
+    window.addEventListener('hashchange',function(){
+      if(window.location.hash)self.openPermalink();
+      else self.close();
+    });
+    if(this.panel)this.panel.addEventListener('click',function(e){
+      if(e.target.closest('.close-btn'))self.close();
+      var link=e.target.closest('.event-permalink');
+      if(link&&link.hash===window.location.hash&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+        e.preventDefault();
+        self.openPermalink();
+      }
+    });
     document.addEventListener('keydown',function(e){if(e.key==='Escape')self.close()});
-    var toastBtn=document.createElement('button');toastBtn.textContent='Top';toastBtn.style.cssText='position:fixed;bottom:24px;right:24px;background:var(--surface);border:1px solid var(--border);color:var(--text-dim);padding:8px 16px;border-radius:var(--radius-sm);cursor:pointer;font-family:var(--font);font-size:.75rem;z-index:150;transition:all .2s';toastBtn.addEventListener('mouseenter',function(){toastBtn.style.borderColor='var(--accent)';toastBtn.style.color='var(--text)'});toastBtn.addEventListener('mouseleave',function(){toastBtn.style.borderColor='var(--border)';toastBtn.style.color='var(--text-dim)'});toastBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});document.body.appendChild(toastBtn);
+    var toastBtn=document.createElement('button');toastBtn.textContent='Top';toastBtn.style.cssText='position:fixed;bottom:24px;right:24px;background:var(--surface);border:1px solid var(--border);color:var(--text-dim);padding:8px 16px;border-radius:var(--radius-sm);cursor:pointer;font-family:var(--font);font-size:.75rem;z-index:150;transition:all .2s';toastBtn.addEventListener('mouseenter',function(){toastBtn.style.borderColor='var(--accent)';toastBtn.style.color='var(--text)'});toastBtn.addEventListener('mouseleave',function(){toastBtn.style.borderColor='var(--border)';toastBtn.style.color='var(--text-dim)'});toastBtn.addEventListener('click',function(){window.scrollTo({top:0})});document.body.appendChild(toastBtn);
   }
 };
 Timeline.init({data:DATA.events});
@@ -331,19 +388,20 @@ function genHTML(data, design = '') {
   if (isMain) design = 'fieldnotes-midnight';
   // Reverse: most recent on top
   const reversed = [...data.events].reverse();
-  const json = JSON.stringify({ ...data, events: reversed }).replace(/</g, '\\u003c');
+  const json = JSON.stringify({ events: reversed }).replace(/</g, '\\u003c');
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Nano (XNO) Historical Timeline</title>
+<title>Nano’s History, from RaiBlocks to XNO | OpenRai</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="timeline.css?v=3">
+<link rel="stylesheet" href="timeline.css?v=5">
 ${!isMain ? '<link rel="stylesheet" href="timeline-designs.css">' : ''}
-</head><body${design ? ' class="preview '+(design.indexOf('fieldnotes-')===0?'fieldnotes ':'')+design+'"' : ''}>
+</head><body${design ? ' class="preview '+(design.indexOf('fieldnotes-')===0?'fieldnotes ':'')+design+(isMain?' openrai-timeline':'')+'"' : ''}>
 ${!isMain ? '<nav class="preview-nav" aria-label="Timeline designs"><a href="timeline-designs.html">All designs</a><span>'+designs[design]+'</span></nav>' : ''}
 <header>
   <div class="header-left">
-    <h1>Nano (XNO)</h1>
-    <p class="subtitle">Historical Timeline &middot; 2014&ndash;2026</p>
+    ${isMain ? '<a class="openrai-parent" href="https://openrai.org/">OpenRai</a>' : ''}
+    <h1>Nano’s History, from RaiBlocks to XNO</h1>
+    <p class="subtitle">Explore Nano’s milestones since 2014, from protocol upgrades and exchange listings to wallets and community projects. Entries draw on release notes, announcements, interviews, and community records, with links to the sources.</p>
   </div>
   <div class="filters">
     <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
@@ -354,7 +412,7 @@ ${!isMain ? '<nav class="preview-nav" aria-label="Timeline designs"><a href="tim
   </div>
 </header>
 <main><div id="timeline"></div></main>
-<div id="detail-panel" class="hidden"></div>
+<aside id="detail-panel" class="hidden" aria-label="Event details" inert></aside>
 <div id="toast"></div>
 <script>const DATA=${json};</script>
 <script>${genJSInline()}</script>
@@ -362,8 +420,7 @@ ${!isMain ? '<nav class="preview-nav" aria-label="Timeline designs"><a href="tim
 }
 
 function genCSS() {
-  return `@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-:root{
+  return `:root{
   --bg:#0f1117;--bg2:#161822;--surface:#1c1f2e;--surface-hover:#252839;
   --border:#2d3148;--border-light:#3d4160;
   --text:#e8eaf0;--text-dim:#8b8fa8;--text-muted:#5a5e78;
@@ -398,8 +455,8 @@ main{position:relative;padding:60px 0 120px}
 .timeline-row:hover .timeline-node{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px var(--accent-glow),0 0 14px var(--accent-glow)}
 .timeline-content{flex:1;margin:0 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 20px;cursor:pointer;transition:all .25s}
 .timeline-content:hover{border-color:var(--border-light);background:var(--surface-hover);transform:translateY(-1px);box-shadow:0 4px 18px rgba(0,0,0,.3)}
-.timeline-content .event-date{font-size:.65rem;font-weight:600;color:var(--accent2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
-.timeline-content .event-title{font-size:.9rem;font-weight:600;color:var(--text);margin:2px 0;line-height:1.35}
+.timeline-content .event-date{display:block;font-size:.65rem;font-weight:600;color:var(--accent2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.timeline-content .event-title{display:block;font-size:.9rem;font-weight:600;color:var(--text);margin:2px 0;line-height:1.35}
 .timeline-content .event-what{font-size:.78rem;color:var(--text-dim);line-height:1.5;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .timeline-content .event-meta{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
 .event-tag{font-size:.65rem;font-weight:500;padding:3px 9px;border-radius:10px;letter-spacing:.02em}
@@ -441,6 +498,22 @@ main{position:relative;padding:60px 0 120px}
 #detail-panel .field-value{font-size:.85rem;color:var(--text-dim);line-height:1.55}
 #detail-panel .detail-date{font-size:.75rem;font-weight:600;color:var(--accent2);margin-bottom:8px}
 #detail-panel .category-pill{margin-bottom:12px}
+.event-permalink{display:inline-block;margin-bottom:.65rem;color:var(--accent2);font-size:.82rem;text-underline-offset:.2em}
+.timeline-row{scroll-margin-block-start:1rem}
+@media(max-width:800px){
+  #detail-panel.permalink-context{
+    inset: auto 0 0;
+    width:auto;
+    max-width:none;
+    max-height:54vh;
+    max-height:54dvh;
+    padding:1.25rem;
+    border-top:1px solid var(--border);
+    border-left:0;
+    transform:translateY(100%);
+  }
+  #detail-panel.permalink-context.visible{transform:translateY(0)}
+}
 
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--surface);border:1px solid var(--border);color:var(--text);padding:10px 24px;border-radius:var(--radius-sm);font-size:.8rem;font-family:var(--font);z-index:300;opacity:0;transition:all .3s ease;pointer-events:none}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -464,6 +537,7 @@ main{position:relative;padding:60px 0 120px}
   #detail-panel{width:100vw;padding:24px}
 }
 @media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   .timeline-row{animation:none;opacity:1;transform:none}
   *{transition-duration:0s!important;animation-duration:0s!important}
 }`;
@@ -488,7 +562,7 @@ try {
   const data = parseAll();
   console.log('Parsed ' + data.events.length + ' events, ' + data.entities.length + ' entities');
   fs.writeFileSync(path.join(OUTPUT_DIR, 'timeline.html'), genHTML(data));
-  fs.writeFileSync(path.join(OUTPUT_DIR, 'timeline.css'), genCSS() + '\n' + fs.readFileSync(path.join(OUTPUT_DIR, 'timeline-designs.css'), 'utf8') + '\n.fieldnotes-midnight { background: radial-gradient(ellipse at 15% 0%, #303c4d 0%, var(--bg) 55rem); }\n.fieldnotes-midnight header { background: linear-gradient(110deg, #303b4b, var(--bg2) 75%); }\n.fieldnotes-midnight .year-divider { border: 0; background: linear-gradient(90deg, var(--accent), transparent) left bottom / 100% 2px no-repeat; }\n.fieldnotes-midnight .filter-btn.active[data-filter="all"] { color: #202735; }\n');
+  fs.writeFileSync(path.join(OUTPUT_DIR, 'timeline.css'), genCSS() + '\n' + fs.readFileSync(path.join(OUTPUT_DIR, 'timeline-designs.css'), 'utf8'));
   fs.writeFileSync(path.join(OUTPUT_DIR, 'timeline.js'), genJS());
   for (const design of Object.keys(designs)) {
     fs.writeFileSync(path.join(OUTPUT_DIR, 'timeline-'+design+'.html'), genHTML(data, design));

@@ -16,6 +16,7 @@ Total sources identified across 5 parallel searches. Organized by category.
 | CoinMarketCap: Nano | <https://coinmarketcap.com/currencies/nano/> | Ongoing | Price history, milestones |
 | CertiK Skynet | <https://skynet.certik.com/projects/nano> | 2026 | Milestone timeline with recent events |
 | Coindar Calendar | <https://coindar.org/en/coin/nano/calendar> | Ongoing | 68 tracked events |
+| Nano Casa | <https://nano.casa/> | Ongoing | GitHub activity and project discovery. Follow repository links for dated milestones and verify social updates against their original posts. |
 | Gate Learn | <https://gate.com/learn/articles/what-is-nano/682> | 2023-08-24 | Overview with history |
 | Coins.ph Academy | <https://coins.ph/en-ph/academy/coins-wiki-nano> | 2025-04-23 | Overview with milestones |
 

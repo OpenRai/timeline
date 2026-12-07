@@ -117,3 +117,60 @@
   transform:rotate(45deg);
 }
 .filter-btn:focus-visible { outline:2px solid var(--accent2); outline-offset:3px; }
+
+/* Keep the original Midnight & Brass palette study. */
+.fieldnotes-midnight:not(.openrai-timeline) {
+  background:radial-gradient(ellipse at 15% 0%,#303c4d 0%,var(--bg) 55rem);
+}
+.fieldnotes-midnight:not(.openrai-timeline) header {
+  background:linear-gradient(110deg,#303b4b,var(--bg2) 75%);
+}
+.fieldnotes-midnight .year-divider {
+  border:0;
+  background:linear-gradient(90deg,var(--accent),transparent) left bottom / 100% 2px no-repeat;
+}
+.fieldnotes-midnight .filter-btn.active[data-filter="all"] { color:#202735; }
+
+/* Adapted from the local OpenRai homepage's portfolio.css.
+   Keep the timeline layout and category styles under the shared visual base. */
+.openrai-timeline {
+  color-scheme:dark;
+  --bg:#22252e;
+  --bg2:#171d26;
+  --surface:#252e3b;
+  --surface-hover:#303d50;
+  --border:#535e70;
+  --text:#f3f4f0;
+  --text-dim:#cbd0da;
+  --text-muted:#cbd0da;
+  --openrai-blue:#78dfff;
+  --openrai-shadow:#141821;
+  --openrai-mono:ui-monospace,monospace;
+  --accent-glow:rgba(224,185,103,.15);
+  background:radial-gradient(ellipse at 15% 0%,#303e52 0%,var(--bg) 55rem);
+}
+
+.openrai-timeline header {
+  background:linear-gradient(110deg,#29374a,var(--bg2) 75%);
+  border-bottom:1px solid #ffffff29;
+}
+
+.openrai-timeline .openrai-parent {
+  display:inline-block;
+  margin-bottom:.45rem;
+  color:var(--openrai-blue);
+  font:.8rem/1.5 var(--openrai-mono);
+  text-decoration:none;
+  text-underline-offset:5px;
+}
+.openrai-timeline .openrai-parent:hover { text-decoration:underline; }
+.openrai-timeline :focus-visible { outline:3px solid var(--openrai-blue); outline-offset:3px; }
+.openrai-timeline header h1 { letter-spacing:-.05em; }
+.openrai-timeline .event-date,
+.openrai-timeline .detail-date,
+.openrai-timeline .field-label { font-family:var(--openrai-mono); }
+.openrai-timeline .timeline-content {
+  border-block-end:1px solid #ffffff24;
+  box-shadow:4px 4px 0 var(--openrai-shadow);
+}
+.openrai-timeline #detail-panel a { color:var(--openrai-blue); text-underline-offset:4px; }
