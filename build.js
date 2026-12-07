@@ -262,7 +262,7 @@ var Timeline={
         var node=document.createElement('div');node.className='timeline-node';
         var c=document.createElement('button');c.type='button';c.className='timeline-content';
         var what=evt.fields['What']||'';var who=evt.fields['Who']||'';
-        var tags='<span class="detail-cat" style="background:'+self.catColor(self.cat(evt))+';color:'+self.catFG(self.cat(evt))+';border:1px solid '+self.catBorder(self.cat(evt))+'">'+self.tagLabel(self.cat(evt))+'</span>';
+        var tags=self.categoryPill(self.cat(evt));
         if(who)tags+='<span class="event-tag">'+self.esc(who.substring(0,40))+'</span>';
         c.innerHTML='<div class="event-date">'+self.esc(evt.date)+'</div><div class="event-title">'+renderInlineMarkdown(evt.title,self.esc)+'</div><div class="event-what">'+renderInlineMarkdown(what.substring(0,200)+(what.length>200?'...':''),self.esc)+'</div><div class="event-meta">'+tags+'</div>';
         c.addEventListener('click',function(){self.show(evt)});
@@ -273,9 +273,9 @@ var Timeline={
     });
   },
   getMonth:function(dateStr){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];var d=new Date(dateStr);return m[d.getMonth()]||dateStr.substring(0,3)},
-  catColor:function(c){return{wallet:'rgba(129,140,248,.12)',exchange:'rgba(251,191,36,.12)',protocol:'rgba(56,189,248,.12)',service:'rgba(52,211,153,.12)'}[c]||'rgba(52,211,153,.12)'},
-  catFG:function(c){return{wallet:'#818cf8',exchange:'#fbbf24',protocol:'#38bdf8',service:'#34d399'}[c]||'#34d399'},
-  catBorder:function(c){return{wallet:'rgba(129,140,248,.25)',exchange:'rgba(251,191,36,.25)',protocol:'rgba(56,189,248,.25)',service:'rgba(52,211,153,.25)'}[c]||'rgba(52,211,153,.25)'},
+  categoryPill:function(category){
+    return '<span class="category-pill" data-category="'+category+'">'+this.tagLabel(category)+'</span>';
+  },
   esc:function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')},
   sourceLink:function(label,url){
     var name=this.esc(label);
@@ -296,14 +296,18 @@ var Timeline={
         f+='<div class="detail-field"><div class="field-label">'+self.esc(k)+'</div><div class="field-value">'+renderInlineMarkdown(v,self.esc,function(label,url){return self.sourceLink(label,url)})+'</div></div>';
       }
     }
-    this.panel.innerHTML='<button class="close-btn" onclick="Timeline.close()">&times;</button><div class="detail-date">'+self.esc(evt.date)+'</div><h2>'+renderInlineMarkdown(evt.title,this.esc)+'</h2><span class="detail-cat" style="background:'+this.catColor(this.cat(evt))+';color:'+this.catFG(this.cat(evt))+';border:1px solid '+this.catBorder(this.cat(evt))+'">'+this.tagLabel(this.cat(evt))+'</span><div style="margin-bottom:8px;color:var(--text-dim);font-size:.8rem">Era: '+this.esc(evt.era)+'</div>'+f;
+    this.panel.innerHTML='<button class="close-btn" onclick="Timeline.close()">&times;</button><div class="detail-date">'+self.esc(evt.date)+'</div><h2>'+renderInlineMarkdown(evt.title,this.esc)+'</h2>'+this.categoryPill(this.cat(evt))+'<div style="margin-bottom:8px;color:var(--text-dim);font-size:.8rem">Era: '+this.esc(evt.era)+'</div>'+f;
     this.panel.classList.remove('hidden');this.panel.classList.add('visible');
   },
   close:function(){if(this.panel){this.panel.classList.remove('visible');var panel=this.panel;setTimeout(function(){panel.classList.add('hidden')},350)}},
   filter:function(cat){
     this.currentFilter=cat;
     var btns=document.querySelectorAll('.filter-btn');
-    for(var i=0;i<btns.length;i++){btns[i].classList.remove('active');if(btns[i].dataset.filter===cat)btns[i].classList.add('active')}
+    for(var i=0;i<btns.length;i++){
+      var selected=btns[i].dataset.filter===cat;
+      btns[i].classList.toggle('active',selected);
+      btns[i].setAttribute('aria-pressed',String(selected));
+    }
     var rows=document.querySelectorAll('.timeline-row');
     for(var i=0;i<rows.length;i++){rows[i].style.display=(cat==='all'||rows[i].dataset.cat===cat)?'':'none'}
     var dividers=document.querySelectorAll('.year-divider');
@@ -342,11 +346,11 @@ ${!isMain ? '<nav class="preview-nav" aria-label="Timeline designs"><a href="tim
     <p class="subtitle">Historical Timeline &middot; 2014&ndash;2026</p>
   </div>
   <div class="filters">
-    <button class="filter-btn active" data-filter="all">All</button>
-    <button class="filter-btn" data-filter="wallet">Wallets</button>
-    <button class="filter-btn" data-filter="exchange">Exchanges</button>
-    <button class="filter-btn" data-filter="protocol">Protocol</button>
-    <button class="filter-btn" data-filter="service">Service</button>
+    <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+    <button class="filter-btn" data-filter="wallet" data-category="wallet" aria-pressed="false">Wallets</button>
+    <button class="filter-btn" data-filter="exchange" data-category="exchange" aria-pressed="false">Exchanges</button>
+    <button class="filter-btn" data-filter="protocol" data-category="protocol" aria-pressed="false">Protocol</button>
+    <button class="filter-btn" data-filter="service" data-category="service" aria-pressed="false">Service</button>
   </div>
 </header>
 <main><div id="timeline"></div></main>
@@ -436,7 +440,7 @@ main{position:relative;padding:60px 0 120px}
 #detail-panel ul.field-value{margin:.25rem 0 0;padding-inline-start:1.25rem}
 #detail-panel .field-value{font-size:.85rem;color:var(--text-dim);line-height:1.55}
 #detail-panel .detail-date{font-size:.75rem;font-weight:600;color:var(--accent2);margin-bottom:8px}
-#detail-panel .detail-cat{display:inline-block;padding:4px 12px;border-radius:10px;font-size:.7rem;font-weight:600;margin-bottom:12px}
+#detail-panel .category-pill{margin-bottom:12px}
 
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--surface);border:1px solid var(--border);color:var(--text);padding:10px 24px;border-radius:var(--radius-sm);font-size:.8rem;font-family:var(--font);z-index:300;opacity:0;transition:all .3s ease;pointer-events:none}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -484,7 +488,7 @@ try {
   const data = parseAll();
   console.log('Parsed ' + data.events.length + ' events, ' + data.entities.length + ' entities');
   fs.writeFileSync(path.join(OUTPUT_DIR, 'timeline.html'), genHTML(data));
-  fs.writeFileSync(path.join(OUTPUT_DIR, 'timeline.css'), genCSS() + '\n' + fs.readFileSync(path.join(OUTPUT_DIR, 'timeline-designs.css'), 'utf8') + '\n.fieldnotes-midnight { background: radial-gradient(ellipse at 15% 0%, #303c4d 0%, var(--bg) 55rem); }\n.fieldnotes-midnight header { background: linear-gradient(110deg, #303b4b, var(--bg2) 75%); }\n.fieldnotes-midnight .year-divider { border: 0; background: linear-gradient(90deg, var(--accent), transparent) left bottom / 100% 2px no-repeat; }\n.fieldnotes-midnight .filter-btn.active { color: #202735; }\n');
+  fs.writeFileSync(path.join(OUTPUT_DIR, 'timeline.css'), genCSS() + '\n' + fs.readFileSync(path.join(OUTPUT_DIR, 'timeline-designs.css'), 'utf8') + '\n.fieldnotes-midnight { background: radial-gradient(ellipse at 15% 0%, #303c4d 0%, var(--bg) 55rem); }\n.fieldnotes-midnight header { background: linear-gradient(110deg, #303b4b, var(--bg2) 75%); }\n.fieldnotes-midnight .year-divider { border: 0; background: linear-gradient(90deg, var(--accent), transparent) left bottom / 100% 2px no-repeat; }\n.fieldnotes-midnight .filter-btn.active[data-filter="all"] { color: #202735; }\n');
   fs.writeFileSync(path.join(OUTPUT_DIR, 'timeline.js'), genJS());
   for (const design of Object.keys(designs)) {
     fs.writeFileSync(path.join(OUTPUT_DIR, 'timeline-'+design+'.html'), genHTML(data, design));
